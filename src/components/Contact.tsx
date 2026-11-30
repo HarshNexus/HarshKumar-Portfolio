@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { personalInfo } from "../data/portfolio";
-import { Mail, Send, AlertCircle, Github, Linkedin, Download } from "lucide-react";
+import { Mail, Send, AlertCircle, Github, Linkedin, Download, ArrowUpRight } from "lucide-react";
+import { SplitHeading } from "./motion/SplitHeading";
+import { Reveal } from "./motion/Reveal";
+import { Magnetic } from "./motion/Magnetic";
 
 export const Contact: React.FC = () => {
   const [formState, setFormState] = useState({
@@ -47,20 +50,24 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
-      <div className="max-w-4xl mx-auto">
+    <section id="contact" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-900">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Let's Connect
-          </h2>
-          <p className="text-lg text-gray-400">
-            Have a project in mind? Let's build something amazing together.
-          </p>
-        </div>
+        <header className="mb-14 md:mb-20">
+          <Reveal self className="flex items-center gap-4 mb-8">
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-accent">05 / Contact</span>
+            <span className="h-px flex-1 bg-white/10" />
+          </Reveal>
+          <SplitHeading text="Let's Connect" className="font-serif text-[clamp(3.5rem,11vw,9rem)] text-white leading-[0.95]" />
+          <Reveal self delay={0.25} className="mt-6">
+            <p className="text-lg text-gray-400">
+              Have a project in mind? Let's build something amazing together.
+            </p>
+          </Reveal>
+        </header>
 
         {/* Contact Container */}
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-12 [&>*]:min-w-0">
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
@@ -82,8 +89,9 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Email</p>
-                  <p className="text-white font-semibold">{personalInfo.email}</p>
+                  <p className="text-white font-semibold break-words">{personalInfo.email}</p>
                 </div>
+                <ArrowUpRight className="ml-auto w-5 h-5 text-gray-600 transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
               {/* LinkedIn */}
@@ -98,8 +106,9 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">LinkedIn</p>
-                  <p className="text-white font-semibold">linkedin.com/in/harshnexus</p>
+                  <p className="text-white font-semibold break-words">linkedin.com/in/harshnexus</p>
                 </div>
+                <ArrowUpRight className="ml-auto w-5 h-5 text-gray-600 transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
               {/* GitHub */}
@@ -114,8 +123,9 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">GitHub</p>
-                  <p className="text-white font-semibold">github.com/HarshNexus</p>
+                  <p className="text-white font-semibold break-words">github.com/HarshNexus</p>
                 </div>
+                <ArrowUpRight className="ml-auto w-5 h-5 text-gray-600 transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
               {/* Codolio */}
@@ -130,13 +140,14 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-gray-500 text-sm">Codolio</p>
-                  <p className="text-white font-semibold">codolio.com/profile/Harsh_Nexus</p>
+                  <p className="text-white font-semibold break-words">codolio.com/profile/Harsh_Nexus</p>
                 </div>
+                <ArrowUpRight className="ml-auto w-5 h-5 text-gray-600 transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
             </div>
 
             {/* Resume Download */}
-            <div className="pt-4">
+            <Magnetic className="pt-4">
               <a
                 href={personalInfo.resume}
                 target="_blank"
@@ -146,7 +157,7 @@ export const Contact: React.FC = () => {
                 <Download className="w-5 h-5 group-hover:scale-110 transition-transform" />
                 Download Resume
               </a>
-            </div>
+            </Magnetic>
           </div>
 
           {/* Contact Form */}
@@ -221,6 +232,7 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Submit Button */}
+              <Magnetic>
               <button
                 type="submit"
                 disabled={sending}
@@ -229,6 +241,7 @@ export const Contact: React.FC = () => {
                 <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 {sending ? "Sending..." : "Send Message"}
               </button>
+              </Magnetic>
             </form>
           </div>
         </div>

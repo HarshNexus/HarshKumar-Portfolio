@@ -1,30 +1,28 @@
 import React from "react";
+import { SectionHeader } from "./motion/SectionHeader";
+import { Timeline } from "./motion/Timeline";
 import { experience } from "../data/portfolio";
 import { Briefcase, Calendar, Award } from "lucide-react";
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+    <section id="experience" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-900">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Professional Experience
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            Building scalable systems and driving technical excellence across projects
-          </p>
-        </div>
+        <SectionHeader
+          index="03"
+          label="Experience"
+          title="Professional Experience"
+          subtitle="Building scalable systems and driving technical excellence across projects"
+        />
 
         {/* Experience Timeline */}
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-blue-500/0 hidden md:block transform -translate-x-1/2"></div>
+        <Timeline>
 
           {/* Experience Items */}
           <div className="space-y-8">
             {experience.map((exp, index) => (
-              <div key={exp.id} className="relative">
+              <div key={exp.id} data-timeline-item className="relative">
                 {/* Timeline dot */}
                 <div className="absolute left-0 md:left-1/2 top-6 w-8 h-8 bg-slate-950 border-4 border-blue-500 rounded-full flex items-center justify-center transform -translate-x-1/2 hidden md:flex">
                   <Briefcase className="w-4 h-4 text-blue-400" />
@@ -81,7 +79,7 @@ export const Experience: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
+        </Timeline>
       </div>
     </section>
   );

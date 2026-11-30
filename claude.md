@@ -82,5 +82,5 @@ Ask:
 4. Did I add a dependency unnecessarily?
 5. Can any of the changed code be deleted without breaking the feature?
 6. Did I modify anything unrelated to the requested task?
-
-If yes, simplify it.
+ 
+If yes, simplify it. 

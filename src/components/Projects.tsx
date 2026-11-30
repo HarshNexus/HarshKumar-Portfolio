@@ -1,197 +1,144 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { personalInfo } from "../data/portfolio";
 import { liveProjects as projects } from "../data/liveProjects";
-import { Github, ExternalLink, Code2 } from "lucide-react";
+import { Code2, ArrowUpRight } from "lucide-react";
+import { SectionHeader } from "./motion/SectionHeader";
+import { Reveal } from "./motion/Reveal";
+import { Magnetic } from "./motion/Magnetic";
+import { useTransitionNavigate } from "./motion/PageTransition";
+import { gsap } from "../lib/gsap";
+import { isCoarsePointer, useMotion } from "../lib/motion";
 
 export const Projects: React.FC = () => {
-  const hasDetails = (p: (typeof projects)[number]) => Boolean(p.problem || p.solution);
-  const detailed = projects.filter(hasDetails);
-  const compact = projects.filter((p) => !hasDetails(p));
+  const go = useTransitionNavigate();
+  const motion = useMotion();
+  const list = useRef<HTMLUListElement>(null);
+  const preview = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const hovered = hover !== null ? projects[hover] : null;
+
+  const move = (e: React.PointerEvent) => {
+    if (!motion || isCoarsePointer() || !list.current || !preview.current) return;
+    const r = list.current.getBoundingClientRect();
+    gsap.to(preview.current, { x: e.clientX - r.left + 28, y: e.clientY - r.top - 40, duration: 0.45, ease: "power3.out", overwrite: "auto" });
+  };
+
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950">
+    <section id="projects" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-950">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            Scalable systems and data-driven solutions built with modern technologies
-          </p>
-        </div>
+        <SectionHeader
+          index="02"
+          label="Projects"
+          title="Featured Projects"
+          subtitle="Scalable systems and data-driven solutions built with modern technologies"
+        />
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8 items-stretch">
-          {detailed.map((project) => (
-            <div
-              key={project.id}
-              className="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20"
-            >
-              {/* Project Header */}
-              <div className="bg-gradient-to-r from-blue-600/10 to-purple-600/10 border-b border-slate-700 p-6 space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-gray-400 mt-1">{project.description}</p>
-                  </div>
-                  {project.featured && (
-                    <span className="px-2 py-1 bg-blue-500/20 text-blue-300 rounded text-xs font-semibold whitespace-nowrap">
-                      Featured
+        {/* Numbered rows */}
+        <ul ref={list} onPointerMove={move} onPointerLeave={() => setHover(null)} className="relative border-t border-white/10">
+          {projects.map((project, i) => {
+            const status = project.demo ? "Live" : "Source";
+            return (
+              <li key={project.id} className="border-b border-white/10">
+                <a
+                  href={`/projects/${project.id}`}
+                  data-cursor="View"
+                  onPointerEnter={() => setHover(i)}
+                  onFocus={() => setHover(i)}
+                  onBlur={() => setHover(null)}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    const title = e.currentTarget.querySelector<HTMLElement>("[data-project-title]");
+                    go(`/projects/${project.id}`, { origin: { x: e.clientX, y: e.clientY }, titleEl: title });
+                  }}
+                  className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[5rem_1fr_16rem_auto] items-center gap-x-4 md:gap-x-8 gap-y-2 py-8 md:py-10"
+                >
+                  <span className="font-mono text-xs tracking-[0.2em] text-gray-500 group-hover:text-accent transition-colors">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="min-w-0 transition-transform duration-500 ease-out group-hover:translate-x-3">
+                    <span className="flex flex-wrap items-center gap-3">
+                      <span data-project-title className="font-serif text-4xl md:text-6xl text-white capitalize leading-none">
+                        {project.title}
+                      </span>
+                      {project.featured && (
+                        <span className="px-2 py-1 border border-accent/40 text-accent rounded-full font-mono text-[10px] uppercase tracking-[0.15em]">
+                          Featured
+                        </span>
+                      )}
                     </span>
-                  )}
-                </div>
-              </div>
+                    {project.description && <span className="block mt-3 text-sm text-gray-400 max-w-xl">{project.description}</span>}
+                  </span>
 
-              {/* Project Content */}
-              <div className="p-6 space-y-5">
-                {/* Problem & Solution */}
-                {(project.problem || project.solution) && (
-                <div className="space-y-4 border-b border-slate-700 pb-4">
-                  {project.problem && (
-                  <div>
-                    <h4 className="text-sm font-semibold text-gray-300 mb-2">Problem</h4>
-                    <p className="text-sm text-gray-400">{project.problem}</p>
-                  </div>
-                  )}
-                  {project.solution && (
-                  <div>
-                    <h4 className="text-sm font-semibold text-gray-300 mb-2">Solution</h4>
-                    <p className="text-sm text-gray-400">{project.solution}</p>
-                  </div>
-                  )}
-                </div>
-                )}
-
-                {/* Metrics */}
-                {project.metrics.length > 0 && (
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-3">Key Metrics</h4>
-                  <div className="grid grid-cols-2 gap-3">
-                    {project.metrics.map((metric, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-slate-900/50 p-3 rounded-lg border border-slate-700"
-                      >
-                        <p className="text-xs text-gray-500">{metric.label}</p>
-                        <p className="text-lg font-bold text-blue-400">{metric.value}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                )}
-
-                {/* Impact */}
-                {project.impact.length > 0 && (
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-2">Impact</h4>
-                  <ul className="space-y-1">
-                    {project.impact.map((item, idx) => (
-                      <li key={idx} className="text-sm text-gray-400 flex gap-2">
-                        <span className="text-blue-400">✓</span> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                )}
-
-                {/* Tech Stack */}
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-2">Tech Stack</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 bg-slate-900/50 text-gray-300 rounded text-xs border border-slate-600 hover:border-blue-400/50 transition-colors"
-                      >
-                        {tech}
+                  <span className="hidden md:flex flex-wrap gap-2 justify-end">
+                    {project.techStack.slice(0, 3).map((t) => (
+                      <span key={t} className="px-2 py-1 text-gray-400 rounded-full text-xs border border-white/10">
+                        {t}
                       </span>
                     ))}
-                  </div>
-                </div>
+                  </span>
 
-                {/* Links */}
-                <div className="border-t border-slate-700 pt-4 flex gap-3">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-slate-900/80 text-gray-300 rounded-lg hover:bg-slate-800 hover:text-white transition-all border border-slate-700 hover:border-gray-500"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span className="text-sm">Code</span>
-                    </a>
+                  <span className="flex items-center gap-3 justify-self-end">
+                    <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-gray-500">{status}</span>
+                    <ArrowUpRight className="w-7 h-7 text-gray-500 transition-all duration-300 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+
+          {/* Cursor-following preview (desktop, motion on) */}
+          {motion && !isCoarsePointer() && (
+            <div
+              ref={preview}
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-0 left-0 z-20 w-72 rounded-2xl border border-white/15 bg-black/80 backdrop-blur p-4 transition-opacity duration-300 ${
+                hovered ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {hovered && (
+                <>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-3">{hovered.metrics.length ? "Key Metrics" : "Tech Stack"}</p>
+                  {hovered.metrics.length ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      {hovered.metrics.slice(0, 4).map((m) => (
+                        <div key={m.label} className="rounded-lg border border-white/10 p-2">
+                          <p className="text-[10px] text-gray-500">{m.label}</p>
+                          <p className="font-serif text-xl text-white">{m.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {hovered.techStack.slice(0, 6).map((t) => (
+                        <span key={t} className="px-2 py-1 text-gray-300 rounded-full text-xs border border-white/10">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue-600/20 text-blue-300 rounded-lg hover:bg-blue-600/30 transition-all border border-blue-500/30 hover:border-blue-400"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span className="text-sm">Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
+                </>
+              )}
             </div>
-          ))}
-        </div>
-
-        {/* Compact cards: pinned repos without a written case study */}
-        {compact.length > 0 && (
-          <div className="grid md:grid-cols-2 gap-8 mt-8 items-stretch">
-            {compact.map((project) => (
-              <div
-                key={project.id}
-                className="bg-slate-800/50 border border-slate-700 rounded-xl p-5 space-y-3 hover:border-blue-500/50 transition-all"
-              >
-                <h3 className="text-lg font-bold text-white capitalize">{project.title}</h3>
-                <p className="text-sm text-gray-400">
-                  {project.description || "More details on GitHub."}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.slice(0, 5).map((tech) => (
-                    <span key={tech} className="px-2 py-1 bg-slate-900/50 text-gray-300 rounded text-xs border border-slate-600">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-3 pt-1">
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-slate-900/80 text-gray-300 rounded-lg hover:text-white border border-slate-700 hover:border-gray-500 transition-all">
-                      <Github className="w-4 h-4" /><span className="text-sm">Code</span>
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-600/20 text-blue-300 rounded-lg hover:bg-blue-600/30 border border-blue-500/30 transition-all">
-                      <ExternalLink className="w-4 h-4" /><span className="text-sm">Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+          )}
+        </ul>
 
         {/* View All Projects CTA */}
-        <div className="text-center mt-16">
+        <Reveal className="text-center mt-20">
           <p className="text-gray-400 mb-4">Want to see more projects?</p>
-          <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all"
-          >
-            <Code2 className="w-5 h-5" />
-            Explore GitHub Profile
-          </a>
-        </div>
+          <Magnetic className="inline-block">
+            <a
+              href={personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-black rounded-full font-semibold hover:bg-white transition-colors"
+            >
+              <Code2 className="w-5 h-5" />
+              Explore GitHub Profile
+            </a>
+          </Magnetic>
+        </Reveal>
       </div>
     </section>
   );

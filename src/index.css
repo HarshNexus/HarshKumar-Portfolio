@@ -8,13 +8,14 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html[data-motion="off"] { scroll-behavior: smooth; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: #0f172a;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #030303;
   color: #f1f5f9;
 }
 
@@ -54,10 +55,10 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 20px rgba(255, 106, 43, 0.5);
   }
   50% {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+    box-shadow: 0 0 40px rgba(255, 106, 43, 0.8);
   }
 }
 
@@ -79,7 +80,7 @@ body {
 
 /* Gradient Text */
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #ff6a2b 0%, #ffb454 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -96,37 +97,37 @@ a, button {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #030303;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: #ff6a2b;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #ea5414;
 }
 
 /* Selection */
 ::selection {
-  background-color: #3b82f6;
-  color: white;
+  background-color: #ff6a2b;
+  color: #030303;
 }
 
 /* Focus Styles */
 :focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #ff6a2b;
   outline-offset: 2px;
 }
 
 /* Code Block Styles */
 code {
   font-family: "Fira Code", "Courier New", monospace;
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(255, 106, 43, 0.1);
   padding: 2px 6px;
   border-radius: 4px;
-  color: #60a5fa;
+  color: #ff8a4c;
 }
 
 /* Hero Section */
@@ -144,7 +145,7 @@ code {
   bottom: 0;
   background: radial-gradient(
     ellipse at 50% -50%,
-    rgba(59, 130, 246, 0.15) 0%,
+    rgba(255, 106, 43, 0.12) 0%,
     transparent 60%
   );
   pointer-events: none;
@@ -157,4 +158,51 @@ code {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+}
+
+
+/* ---------- Premium look ---------- */
+h1, h2, h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 60s linear infinite; }
+html[data-motion="off"] .marquee-track { animation-play-state: paused; }
+
+/* Custom cursor */
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+.has-custom-cursor input, .has-custom-cursor textarea { cursor: text !important; }
+.cursor-dot {
+  width: 10px; height: 10px; border-radius: 9999px; background: #ff6a2b;
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  transition: width .25s ease, height .25s ease, background-color .25s ease, opacity .25s ease;
+}
+.cursor-dot[data-state="link"] { width: 44px; height: 44px; opacity: .35; }
+.cursor-dot[data-state="label"] { width: 84px; height: 84px; }
+.cursor-label {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: #030303; opacity: 0; transition: opacity .2s ease;
+}
+.cursor-dot[data-state="label"] .cursor-label { opacity: 1; }
+
+/* View Transitions: curtain wipe between routes, circular reveal from a click */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-vt="wipe"]::view-transition-new(root) { animation: vt-wipe .7s cubic-bezier(.76, 0, .24, 1) both; }
+html[data-vt="circle"]::view-transition-new(root) { animation: vt-circle .8s cubic-bezier(.76, 0, .24, 1) both; }
+::view-transition-group(project-title) { animation-duration: .8s; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+@keyframes vt-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vt-circle {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

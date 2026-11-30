@@ -1,6 +1,9 @@
 import React from "react";
-import { skills, achievements } from "../data/portfolio";
-import { Award, BookOpen, Zap, Users, Code2 } from "lucide-react";
+import { SectionHeader } from "./motion/SectionHeader";
+import { Reveal } from "./motion/Reveal";
+import { Disciplines } from "./Disciplines";
+import { achievements } from "../data/portfolio";
+import { Award, BookOpen, Zap, Users } from "lucide-react";
 
 const iconMap: { [key: string]: React.ReactNode } = {
   Award: <Award className="w-6 h-6" />,
@@ -11,85 +14,16 @@ const iconMap: { [key: string]: React.ReactNode } = {
 
 export const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950">
+    <section id="skills" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-950">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Skills & Expertise
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            Full-stack capabilities with specialization in backend systems and performance optimization
-          </p>
-        </div>
+        <SectionHeader
+          index="04"
+          label="Skills"
+          title="Skills & Expertise"
+          subtitle="Full-stack capabilities with specialization in backend systems and performance optimization"
+        />
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {/* Languages */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 hover:border-blue-500/50 transition-all">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <Code2 className="w-5 h-5 text-blue-400" />
-              Languages
-            </h3>
-            <div className="space-y-2">
-              {skills.languages.map((lang) => (
-                <p key={lang} className="text-gray-300">{lang}</p>
-              ))}
-            </div>
-          </div>
-
-          {/* Backend */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 hover:border-purple-500/50 transition-all">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <span className="w-5 h-5 text-purple-400">⚙️</span>
-              Backend & APIs
-            </h3>
-            <div className="space-y-2">
-              {skills.backend.map((tech) => (
-                <p key={tech} className="text-gray-300">{tech}</p>
-              ))}
-            </div>
-          </div>
-
-          {/* Frontend */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 hover:border-pink-500/50 transition-all">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <span className="w-5 h-5 text-pink-400">🎨</span>
-              Frontend
-            </h3>
-            <div className="space-y-2">
-              {skills.frontend.map((tech) => (
-                <p key={tech} className="text-gray-300">{tech}</p>
-              ))}
-            </div>
-          </div>
-
-          {/* Database */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 hover:border-green-500/50 transition-all">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <span className="w-5 h-5 text-green-400">🗄️</span>
-              Database
-            </h3>
-            <div className="space-y-2">
-              {skills.database.map((tech) => (
-                <p key={tech} className="text-gray-300">{tech}</p>
-              ))}
-            </div>
-          </div>
-
-          {/* Core Concepts */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 hover:border-orange-500/50 transition-all md:col-span-2 lg:col-span-1">
-            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <span className="w-5 h-5 text-orange-400">💡</span>
-              Core Concepts
-            </h3>
-            <div className="space-y-2">
-              {skills.core.map((concept) => (
-                <p key={concept} className="text-gray-300">{concept}</p>
-              ))}
-            </div>
-          </div>
-        </div>
+        <Disciplines />
 
         {/* Achievements Section */}
         <div className="border-t border-slate-700 pt-16">
@@ -97,7 +31,7 @@ export const Skills: React.FC = () => {
             Achievements & Recognition
           </h3>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <Reveal className="grid md:grid-cols-2 gap-6" stagger={0.1}>
             {achievements.map((achievement) => (
               <div
                 key={achievement.id}
@@ -124,7 +58,7 @@ export const Skills: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
 
         {/* Tech Proficiency Matrix */}

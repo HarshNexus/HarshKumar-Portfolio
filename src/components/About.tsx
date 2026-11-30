@@ -1,22 +1,22 @@
 import React from "react";
+import { SectionHeader } from "./motion/SectionHeader";
+import { Reveal } from "./motion/Reveal";
 import { personalInfo, education } from "../data/portfolio";
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+    <section id="about" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-900">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            About Me
-          </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            A software engineer passionate about building scalable systems, solving complex problems, and creating measurable impact through technology.
-          </p>
-        </div>
+        <SectionHeader
+          index="01"
+          label="About"
+          title="About Me"
+          subtitle="A software engineer passionate about building scalable systems, solving complex problems, and creating measurable impact through technology."
+        />
 
         {/* Content Grid */}
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <Reveal className="grid md:grid-cols-2 gap-12 items-stretch mb-16">
           {/* Left - Story */}
           <div className="space-y-6">
             <h3 className="text-2xl font-bold text-white">Engineering Excellence</h3>
@@ -47,9 +47,9 @@ export const About: React.FC = () => {
           </div>
 
           {/* Right - Education & Details */}
-          <div className="space-y-8">
+          <div className="flex flex-col justify-between gap-6">
             {/* Education Box */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 p-8 rounded-xl">
+            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 p-10 rounded-xl">
               <h4 className="text-xl font-bold text-white mb-4">Education</h4>
               <div className="space-y-2">
                 <p className="text-gray-300 font-semibold">{education.degree}</p>
@@ -69,11 +69,11 @@ export const About: React.FC = () => {
 
             {/* Contact Info */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+              <div className="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
                 <p className="text-gray-500 text-sm mb-2">Location</p>
                 <p className="text-white font-semibold">{personalInfo.location}</p>
               </div>
-              <div className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+              <div className="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
                 <p className="text-gray-500 text-sm mb-2">Email</p>
                 <p className="text-blue-400 font-semibold text-sm break-all">{personalInfo.email}</p>
               </div>
@@ -101,7 +101,7 @@ export const About: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
