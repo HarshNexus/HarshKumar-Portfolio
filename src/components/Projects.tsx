@@ -21,7 +21,7 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8 items-start">
+        <div className="grid md:grid-cols-2 gap-8 items-stretch">
           {detailed.map((project) => (
             <div
               key={project.id}
@@ -143,7 +143,7 @@ export const Projects: React.FC = () => {
 
         {/* Compact cards: pinned repos without a written case study */}
         {compact.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8 items-start">
+          <div className="grid md:grid-cols-2 gap-8 mt-8 items-stretch">
             {compact.map((project) => (
               <div
                 key={project.id}
