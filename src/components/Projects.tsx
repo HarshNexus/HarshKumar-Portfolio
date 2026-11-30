@@ -1,5 +1,6 @@
 import React from "react";
-import { projects, personalInfo } from "../data/portfolio";
+import { personalInfo } from "../data/portfolio";
+import { liveProjects as projects } from "../data/liveProjects";
 import { Github, ExternalLink, Code2 } from "lucide-react";
 
 export const Projects: React.FC = () => {
@@ -43,18 +44,25 @@ export const Projects: React.FC = () => {
               {/* Project Content */}
               <div className="p-6 space-y-5">
                 {/* Problem & Solution */}
+                {(project.problem || project.solution) && (
                 <div className="space-y-4 border-b border-slate-700 pb-4">
+                  {project.problem && (
                   <div>
                     <h4 className="text-sm font-semibold text-gray-300 mb-2">Problem</h4>
                     <p className="text-sm text-gray-400">{project.problem}</p>
                   </div>
+                  )}
+                  {project.solution && (
                   <div>
                     <h4 className="text-sm font-semibold text-gray-300 mb-2">Solution</h4>
                     <p className="text-sm text-gray-400">{project.solution}</p>
                   </div>
+                  )}
                 </div>
+                )}
 
                 {/* Metrics */}
+                {project.metrics.length > 0 && (
                 <div>
                   <h4 className="text-sm font-semibold text-gray-300 mb-3">Key Metrics</h4>
                   <div className="grid grid-cols-2 gap-3">
@@ -69,8 +77,10 @@ export const Projects: React.FC = () => {
                     ))}
                   </div>
                 </div>
+                )}
 
                 {/* Impact */}
+                {project.impact.length > 0 && (
                 <div>
                   <h4 className="text-sm font-semibold text-gray-300 mb-2">Impact</h4>
                   <ul className="space-y-1">
@@ -81,6 +91,7 @@ export const Projects: React.FC = () => {
                     ))}
                   </ul>
                 </div>
+                )}
 
                 {/* Tech Stack */}
                 <div>

@@ -1,0 +1,31 @@
+name: Sync pinned projects
+
+on:
+  schedule:
+    - cron: "30 1 * * *" # daily, 07:00 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch pinned repos
+        run: node scripts/fetch-projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Commit if changed (Vercel redeploys on push)
+        run: |
+          if [ -n "$(git status --porcelain src/data/pinned-projects.json)" ]; then
+            git config user.name "portfolio-sync"
+            git config user.email "portfolio-sync@users.noreply.github.com"
+            git add src/data/pinned-projects.json
+            git commit -m "chore: sync pinned projects"
+            git push
+          fi
