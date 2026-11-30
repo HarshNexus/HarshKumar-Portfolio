@@ -27,7 +27,7 @@ const repoName = (url?: string) =>
 export const liveProjects: Project[] = (() => {
   const list = pinned as Pinned[];
   if (!list.length) return manualProjects;
-  return list.map((p, i): Project => {
+  return list.map((p): Project => {
     const manual = manualProjects.find((m) => repoName(m.github) === p.repo.toLowerCase());
     return {
       id: p.repo,
@@ -40,7 +40,7 @@ export const liveProjects: Project[] = (() => {
       metrics: manual?.metrics ?? p.metrics,
       github: manual?.github ?? p.github,
       demo: manual?.demo ?? (p.demo || undefined),
-      featured: i < 2,
+      featured: Boolean((manual?.problem ?? p.problem) || (manual?.solution ?? p.solution)),
     };
   });
 })();
