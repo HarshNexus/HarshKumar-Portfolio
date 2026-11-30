@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src --ext ts,tsx"
+    "lint": "eslint src --ext ts,tsx",
+    "resume": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/resume-sync.ps1 -Once"
   },
   "dependencies": {
     "react": "^18.2.0",

@@ -30,3 +30,4 @@ yarn-error.log*
 
 # Build files
 *.tsbuildinfo
+scripts/resume-sync.log

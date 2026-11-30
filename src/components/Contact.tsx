@@ -15,14 +15,35 @@ export const Contact: React.FC = () => {
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+
+  // Set VITE_FORMSPREE_ID (from formspree.io/forms) in .env and Vercel env vars
+  const formspreeId = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, integrate with EmailJS or your backend
-    setSubmitted(true);
-    setTimeout(() => {
+    setError("");
+    if (!formspreeId) {
+      setError(`Form is not configured yet. Please email me at ${personalInfo.email}.`);
+      return;
+    }
+    setSending(true);
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(formState),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setSubmitted(true);
       setFormState({ name: "", email: "", message: "" });
-      setSubmitted(false);
-    }, 3000);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      setError(`Could not send your message. Please email me at ${personalInfo.email}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -123,7 +144,7 @@ export const Contact: React.FC = () => {
                 className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all gap-2 group"
               >
                 <Download className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                View Resume on Google Drive
+                Download Resume
               </a>
             </div>
           </div>
@@ -142,10 +163,16 @@ export const Contact: React.FC = () => {
                 </div>
               )}
 
+              {error && (
+                <div className="p-4 bg-red-500/10 border border-red-500/50 rounded-lg text-red-300 text-sm">
+                  {error}
+                </div>
+              )}
+
               {/* Name Field */}
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-gray-300 mb-2">
-                  Your Name
+                  Name
                 </label>
                 <input
                   type="text"
@@ -155,14 +182,14 @@ export const Contact: React.FC = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-lg text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="John Doe"
+                  placeholder="Recruiter / client name"
                 />
               </div>
 
               {/* Email Field */}
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-300 mb-2">
-                  Your Email
+                  Email
                 </label>
                 <input
                   type="email"
@@ -172,7 +199,7 @@ export const Contact: React.FC = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-lg text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="you@example.com"
+                  placeholder="Where I can reach you"
                 />
               </div>
 
@@ -196,10 +223,11 @@ export const Contact: React.FC = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all flex items-center justify-center gap-2 group"
+                disabled={sending}
+                className="disabled:opacity-60 w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/50 transition-all flex items-center justify-center gap-2 group"
               >
                 <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                Send Message
+                {sending ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>

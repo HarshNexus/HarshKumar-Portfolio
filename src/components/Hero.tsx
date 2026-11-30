@@ -23,7 +23,7 @@ export const Hero: React.FC = () => {
                 </span>
               </h1>
               <p className="text-lg text-gray-400 leading-relaxed max-w-lg">
-                Specialized in architecting high-performance backends, optimizing databases, and creating data-driven solutions. 3 shipped projects. Patent holder. 150+ DSA problems.
+                Specialized in architecting high-performance backends, optimizing databases, and creating data-driven solutions. 2 shipped projects. Patent holder. 150+ DSA problems.
               </p>
             </div>
 

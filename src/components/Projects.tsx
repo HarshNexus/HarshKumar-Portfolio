@@ -1,5 +1,5 @@
 import React from "react";
-import { projects } from "../data/portfolio";
+import { projects, personalInfo } from "../data/portfolio";
 import { Github, ExternalLink, Code2 } from "lucide-react";
 
 export const Projects: React.FC = () => {
@@ -131,7 +131,7 @@ export const Projects: React.FC = () => {
         <div className="text-center mt-16">
           <p className="text-gray-400 mb-4">Want to see more projects?</p>
           <a
-            href="https://github.com"
+            href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:shadow-lg hover:shadow-blue-500/50 transition-all"

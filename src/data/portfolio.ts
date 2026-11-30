@@ -155,6 +155,6 @@ export const personalInfo = {
   github: "https://github.com/HarshNexus/",
   linkedin: "https://www.linkedin.com/in/harshnexus/",
   codolio: "https://codolio.com/profile/Harsh_Nexus",
-  resume: "https://drive.google.com/file/d/1-iFJE2TBQlPwO-PMdXHtdPUrvpl71XTY/view?usp=sharing",
+  resume: "/Harsh-Kumar-Resume.pdf",
   photo: "/images/harsh-kumar-profile.jpg",
 };
