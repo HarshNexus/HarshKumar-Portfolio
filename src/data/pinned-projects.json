@@ -19,54 +19,18 @@
     "metrics": []
   },
   {
-    "repo": "leetmvp",
+    "repo": "Probluem-solving-tracker",
     "owner": "HarshNexus",
-    "title": "leetmvp",
+    "title": "Probluem solving tracker",
     "description": "",
-    "github": "https://github.com/HarshNexus/leetmvp",
-    "demo": "",
+    "github": "https://github.com/HarshNexus/Probluem-solving-tracker",
+    "demo": "https://leetmvp-1.onrender.com/dashboard",
     "stars": 1,
     "techStack": [
       "TypeScript",
       "CSS",
       "HTML",
       "JavaScript"
-    ],
-    "problem": "",
-    "solution": "",
-    "impact": [],
-    "metrics": []
-  },
-  {
-    "repo": "LeetMatricesWebApp",
-    "owner": "HarshNexus",
-    "title": "LeetMatricesWebApp",
-    "description": "Leet matrices app tells you about your progress on leetCode platform.",
-    "github": "https://github.com/HarshNexus/LeetMatricesWebApp",
-    "demo": "",
-    "stars": 2,
-    "techStack": [
-      "CSS",
-      "JavaScript",
-      "HTML"
-    ],
-    "problem": "",
-    "solution": "",
-    "impact": [],
-    "metrics": []
-  },
-  {
-    "repo": "transaction-CSV-validator",
-    "owner": "HarshNexus",
-    "title": "transaction CSV validator",
-    "description": "A full-stack web application for validating, processing, and cleaning transaction CSV files with configurable validation rules, downloadable reports, and automatic file chunking.",
-    "github": "https://github.com/HarshNexus/transaction-CSV-validator",
-    "demo": "",
-    "stars": 1,
-    "techStack": [
-      "JavaScript",
-      "CSS",
-      "HTML"
     ],
     "problem": "",
     "solution": "",
