@@ -11,7 +11,7 @@ varying vec3 vColor;
 varying float vA;
 varying float vS;
 void main() {
-  float s = pow(uScatter, 2.6);
+  float s = pow(uScatter, 4.0);
   vec3 dir = vec3(cos(aSeed * 40.0), sin(aSeed * 37.0), sin(aSeed * 23.0));
   vec3 p = position;
   p.xy += dir.xy * s * uSpread * (0.35 + aSeed);
@@ -74,7 +74,7 @@ const ParticleHero: React.FC<Props> = ({ src, alt }) => {
         if (disposed || !el || !canvasHost || !still) return;
 
         const mobile = isMobile();
-        const pr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+        const pr = 1;
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
         renderer.setPixelRatio(pr);
         renderer.domElement.style.cssText = "width:100%;height:100%;display:block;";
@@ -102,7 +102,7 @@ const ParticleHero: React.FC<Props> = ({ src, alt }) => {
           const W = el.clientWidth;
           const H = el.clientHeight;
           if (!W || !H) return;
-          const step = Math.max(mobile ? 5 : 3, Math.sqrt((W * H) / (mobile ? 30000 : 90000)));
+          const step = Math.max(mobile ? 5 : 3, Math.sqrt((W * H) / (mobile ? 5000 : 8000)));
           const cols = Math.ceil(W / step);
           const rows = Math.ceil(H / step);
           const c = document.createElement("canvas");
@@ -149,9 +149,11 @@ const ParticleHero: React.FC<Props> = ({ src, alt }) => {
           camera.updateProjectionMatrix();
           mat.uniforms.uSize.value = (W / cols) * pr * 1.05; // slight overlap so tiles leave no gaps
           mat.uniforms.uSpread.value = H * 0.9;
+          end = window.scrollY + el.getBoundingClientRect().bottom;
           dirty = true;
         };
 
+        let end = 1;
         let dirty = true;
         let timer = 0;
         build();
@@ -172,15 +174,16 @@ const ParticleHero: React.FC<Props> = ({ src, alt }) => {
         const loop = () => {
           raf = 0;
           if (disposed || !visible || document.hidden) return;
-          const target = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.75)));
+          // 0 at the top -> 1 exactly when the photo's bottom edge leaves the screen
+          const target = Math.min(1, Math.max(0, window.scrollY / end));
           const u = mat.uniforms.uScatter;
-          const next = u.value + (target - u.value) * 0.14;
+          // Lenis already smooths the scroll, so no extra easing here
           const moving = Math.abs(target - u.value) > 0.0004;
-          u.value = moving ? next : target;
+          u.value = target;
           if (moving || dirty) {
             renderer.render(scene, camera);
-            // crossfade still photo -> dots over the first ~5% of the scatter, so there is no visible swap
-            const a = Math.min(1, u.value / 0.05);
+            // keep the sharp photo until ~20% of the scroll, then crossfade to dots (barely scattered by then)
+            const a = Math.min(1, Math.max(0, (u.value - 0.2) / 0.25));
             canvasHost.style.opacity = String(a);
             still.style.opacity = a > 0 ? String(0.7 * (1 - a)) : "";
             dirty = false;

@@ -23,14 +23,14 @@ export const Reveal: React.FC<RevealProps> = ({ children, className, self, stagg
     const ctx = gsap.context(() => {
       const targets = self ? el : Array.from(el.children);
       if (Array.isArray(targets) && !targets.length) return;
-      gsap.from(targets, {
-        y,
-        opacity: 0,
+      gsap.fromTo(targets, { y, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
         duration: 0.9,
         ease: "power3.out",
         stagger,
         delay,
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" },
       });
     }, el);
     return () => ctx.revert();

@@ -2,8 +2,10 @@ import React from "react";
 import { SectionHeader } from "./motion/SectionHeader";
 import { Reveal } from "./motion/Reveal";
 import { personalInfo, education } from "../data/portfolio";
+import { useSolvedCount } from "../lib/codolio";
 
 export const About: React.FC = () => {
+  const solved = useSolvedCount();
   return (
     <section id="about" className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-slate-900">
       <div className="max-w-7xl mx-auto">
@@ -19,7 +21,7 @@ export const About: React.FC = () => {
         <Reveal className="grid md:grid-cols-2 gap-12 items-stretch mb-16">
           {/* Left - Story */}
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-white">Engineering Excellence</h3>
+            <h3 className="text-2xl leading-none font-bold text-white">Engineering Excellence</h3>
             <p className="text-gray-300 leading-relaxed">
               I'm a software engineer specializing in full-stack development with a deep focus on backend architecture and performance optimization. With experience in building systems handling thousands of concurrent users, I bring a strong foundation in system design, database optimization, and scalable architectures.
             </p>
@@ -27,7 +29,7 @@ export const About: React.FC = () => {
               My approach combines technical depth with practical problem-solving. Whether it's architecting APIs, optimizing databases, or designing microservices, I focus on building solutions that are not just functional, but performant and maintainable.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              Beyond coding, I'm committed to continuous learning—having solved 150+ DSA problems, published research on microservices, and contributed to innovative projects that earned patent recognition.
+              Beyond coding, I'm committed to continuous learning—having solved {solved}+ DSA problems, published research on microservices, and contributed to innovative projects that earned patent recognition.
             </p>
 
             {/* Key Points */}
@@ -36,7 +38,7 @@ export const About: React.FC = () => {
                 { label: "Backend Expertise", value: "Strong" },
                 { label: "Performance Focus", value: "35% +" },
                 { label: "System Design", value: "Proficient" },
-                { label: "Problem Solving", value: "150+" },
+                { label: "Problem Solving", value: `${solved}+` },
               ].map((item, idx) => (
                 <div key={idx} className="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
                   <p className="text-gray-400 text-sm">{item.label}</p>
@@ -47,9 +49,9 @@ export const About: React.FC = () => {
           </div>
 
           {/* Right - Education & Details */}
-          <div className="flex flex-col justify-between gap-6">
+          <div className="flex flex-col gap-6">
             {/* Education Box */}
-            <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 p-10 rounded-xl">
+            <div className="flex-1 flex flex-col justify-center bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 p-10 rounded-xl">
               <h4 className="text-xl font-bold text-white mb-4">Education</h4>
               <div className="space-y-2">
                 <p className="text-gray-300 font-semibold">{education.degree}</p>

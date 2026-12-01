@@ -10,6 +10,7 @@ const groups: { title: string; icon: React.ReactNode; items: string[] }[] = [
   { title: "Backend & APIs", icon: <span>⚙️</span>, items: skills.backend },
   { title: "Frontend", icon: <span>🎨</span>, items: skills.frontend },
   { title: "Database", icon: <span>🗄️</span>, items: skills.database },
+  { title: "Tools", icon: <span>🛠️</span>, items: skills.tools },
   { title: "Core Concepts", icon: <span>💡</span>, items: skills.core },
 ];
 

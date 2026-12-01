@@ -58,8 +58,8 @@ export const Navigation: React.FC = () => {
   return (
     <nav className="fixed top-4 inset-x-0 z-50 px-4 pointer-events-none" aria-label="Main">
       <div
-        className={`pointer-events-auto mx-auto max-w-5xl rounded-full border backdrop-blur-xl transition-colors duration-300 ${
-          scrolled ? "bg-black/60 border-white/15" : "bg-black/30 border-white/10"
+        className={`pointer-events-auto mx-auto max-w-5xl rounded-full border transition-colors duration-300 ${
+          scrolled ? "bg-black/90 border-white/15" : "bg-black/70 border-white/10"
         }`}
       >
         <div className="flex justify-between items-center h-14 pl-4 pr-2">

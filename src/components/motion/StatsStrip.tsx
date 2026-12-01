@@ -3,17 +3,17 @@ import { ArrowUpRight } from "lucide-react";
 import { gsap } from "../../lib/gsap";
 import { useMotion } from "../../lib/motion";
 import { personalInfo } from "../../data/portfolio";
-
-// Same figures the hero already showed (15+ APIs Built, 2 Live Projects, 150+ DSA Problems).
-const stats = [
-  { value: 15, suffix: "+", label: "APIs Built" },
-  { value: 2, suffix: "", label: "Live Projects" },
-  { value: 150, suffix: "+", label: "DSA Problems" },
-];
+import { useSolvedCount } from "../../lib/codolio";
 
 export const StatsStrip: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   const motion = useMotion();
+  const solved = useSolvedCount();
+  const stats = [
+    { value: 5, suffix: "", label: "APIs Built" },
+    { value: 2, suffix: "", label: "Live Projects" },
+    { value: solved, suffix: "+", label: "DSA Problems" },
+  ];
 
   useLayoutEffect(() => {
     const el = root.current;
@@ -34,7 +34,7 @@ export const StatsStrip: React.FC = () => {
       });
     }, el);
     return () => ctx.revert();
-  }, [motion]);
+  }, [motion, solved]);
 
   return (
     <section aria-label="Highlights" className="bg-slate-950 border-y border-white/10">

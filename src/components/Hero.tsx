@@ -4,11 +4,13 @@ import { Github, Linkedin, Mail, ArrowRight, Download } from "lucide-react";
 import { SplitHeading } from "./motion/SplitHeading";
 import { Magnetic } from "./motion/Magnetic";
 import { useMotion } from "../lib/motion";
+import { useSolvedCount } from "../lib/codolio";
 
 const ParticleHero = React.lazy(() => import("./motion/ParticleHero"));
 
 export const Hero: React.FC = () => {
   const motion = useMotion();
+  const solved = useSolvedCount();
   const alt = "Harsh Kumar - Software Engineer";
   const photo = (
     <img
@@ -66,7 +68,7 @@ export const Hero: React.FC = () => {
               className="text-[clamp(3.2rem,9.5vw,8.5rem)] leading-[0.95] text-white"
             />
             <p className="text-lg text-gray-400 leading-relaxed max-w-lg">
-              Specialized in architecting high-performance backends, optimizing databases, and creating data-driven solutions. 2 shipped projects. Patent holder. 150+ DSA problems.
+              Specialized in architecting high-performance backends, optimizing databases, and creating data-driven solutions. 2 shipped projects. Patent holder. {solved}+ DSA problems.
             </p>
           </div>
 

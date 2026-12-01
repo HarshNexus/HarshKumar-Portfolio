@@ -7,7 +7,6 @@ import { ProjectDetail } from "./pages/ProjectDetail";
 import { SmoothScroll } from "./components/motion/SmoothScroll";
 import { ScrollProgress } from "./components/motion/ScrollProgress";
 import { Cursor } from "./components/motion/Cursor";
-import { MotionToggle } from "./components/motion/MotionToggle";
 import { ScrollTrigger } from "./lib/gsap";
 import { getLenis, scrollToId } from "./lib/scroll";
 
@@ -48,7 +47,6 @@ function App() {
       <SmoothScroll />
       <ScrollProgress />
       <Cursor />
-      <MotionToggle />
       <RouteEffects />
       <Navigation />
       <Routes>

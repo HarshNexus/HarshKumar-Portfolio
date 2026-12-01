@@ -34,47 +34,50 @@ export const projects: Project[] = [
   {
     id: "nagrik-sewa",
     title: "Nagrik Sewa Portal",
-    description: "Scalable citizen service platform enabling seamless access to government services",
+    description: "Full-stack citizen services marketplace with AI-powered multilingual assistance",
     problem: "Citizens face challenges accessing fragmented government services with poor performance and limited transparency",
     solution:
-      "Architected a unified platform with role-based authentication, optimized database queries, and MVC architecture handling 15+ REST APIs with <200ms response times",
+      "Engineered a full-stack citizen services marketplace using React.js, Node.js, Express.js and MongoDB, with a Google Gemini-powered assistant for multilingual help and emergency query detection",
     impact: [
-      "35% improvement in query performance through strategic database indexing",
-      "Supports 10,000+ concurrent users with scalable backend",
-      "Patent-filed innovative service delivery model",
+      "Connects users across 640+ districts and 50+ service categories",
+      "AI assistant supports 13+ Indian languages with emergency query detection",
+      "Page load time reduced by 40% and API response latency by 30%",
+      "Lighthouse scores of 98/100 on mobile and 99/100 on desktop",
+      "Patent published for the citizen service delivery model",
     ],
-    techStack: ["Node.js", "Express.js", "React.js", "MySQL", "JWT", "REST APIs"],
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Google Gemini API", "JWT", "REST APIs"],
     metrics: [
-      { label: "APIs Built", value: "15+" },
-      { label: "Response Time", value: "<200ms" },
-      { label: "Query Performance", value: "+35%" },
-      { label: "Patents", value: "1" },
+      { label: "Districts", value: "640+" },
+      { label: "Service Categories", value: "50+" },
+      { label: "Languages", value: "13+" },
+      { label: "Page Load", value: "-40%" },
+      { label: "API Latency", value: "-30%" },
+      { label: "Lighthouse (Mobile/Desktop)", value: "98 / 99" },
     ],
     github: "https://github.com/Nagrik-Sewa/Nagrik-Sewa.git",
-    demo: "https://nagrik-sewa-org.onrender.com/",
+    demo: "https://nagrik-sewa.onrender.com/",
     featured: true,
   },
   {
-    id: "leet-matrices",
-    title: "LeetMatrices App",
-    description: "Intelligent coding progress tracking system with ML-powered recommendations",
-    problem: "Developers lack tools to track DSA progress effectively and identify knowledge gaps",
+    id: "Problem-solving-tracker",
+    title: "Problem Solving Tracker",
+    description: "DSA tracker with a spaced-repetition revision system and a fast analytics dashboard",
+    problem: "Developers lack tools to track DSA progress effectively and revise problems at the right time",
     solution:
-      "Built a comprehensive tracking system with 10+ APIs, optimized data fetching, and analytics-driven recommendations",
+      "Built a DSA tracker with an optimized dashboard, a spaced-repetition revision system with 1-, 7-, 21- and 30-day review intervals, and faster authentication",
     impact: [
-      "30% reduction in redundant API calls through intelligent caching",
-      "Real-time analytics dashboard for problem insights",
-      "ML recommendation engine for personalized learning paths",
+      "Dashboard section load time cut from 10–15 seconds to 2 seconds (80–87% improvement)",
+      "Spaced-repetition reviews at 1, 7, 21 and 30 days to organize practice and track revision progress",
+      "Login made 4× faster by reducing bcrypt cost from 12 to 10 (430ms → 108ms)",
     ],
     techStack: ["Node.js", "Express.js", "React.js", "MongoDB", "REST APIs"],
     metrics: [
-      { label: "APIs Developed", value: "10+" },
-      { label: "API Optimization", value: "-30%" },
-      { label: "Problem Tracking", value: "150+" },
-      { label: "Users", value: "500+" },
+      { label: "Section Load", value: "10–15s → 2s" },
+      { label: "Login Speed", value: "4×" },
+      { label: "Revision Intervals", value: "1/7/21/30d" },
     ],
-    github: "https://github.com/HarshNexus/LeetMatricesWebApp.git",
-    demo: "https://leetmatriceswebapp-001.onrender.com/",
+    github: "https://github.com/HarshNexus/Problem-solving-tracker",
+    demo: "https://leetmvp-1.onrender.com/dashboard",
     featured: true,
   },
 ];
@@ -88,11 +91,9 @@ export const experience: Experience[] = [
     description:
       "Engineered full-stack solutions focusing on backend architecture, database optimization, and scalable system design",
     achievements: [
-      "Architected and deployed full-stack complaint management system with 10+ REST APIs serving enterprise clients",
-      "Implemented JWT-based authentication with granular role-based access control (Admin, Staff, User levels)",
-      "Optimized database queries through strategic indexing, achieving measurable performance improvements",
-      "Designed scalable MVC backend architecture supporting concurrent user loads and future feature expansion",
-      "Collaborated with team to deliver production-ready code following SOLID principles",
+      "Delivered 5 RESTful APIs using Node.js and Express.js, enabling seamless frontend-backend integration",
+      "Improved database performance by optimizing multiple SQL queries and database operations, achieving a 5–7% reduction in query execution time (measured with before-and-after benchmarks)",
+      "Strengthened reliability and maintainability through root-cause analysis, systematic debugging, technical documentation and code reviews",
     ],
     techUsed: ["Node.js", "Express.js", "MySQL", "REST APIs", "JWT", "MVC Architecture"],
   },
@@ -117,24 +118,38 @@ export const achievements: Achievement[] = [
   {
     id: "dsa",
     title: "150+ DSA Problems Solved",
-    description: "Consistent problem-solving across LeetCode and Codeforces demonstrating strong algorithmic foundation",
+    description: "Consistent problem-solving across LeetCode, GeeksforGeeks and Coding Ninjas demonstrating strong algorithmic foundation",
     icon: "Zap",
     category: "Competitive Programming",
   },
   {
-    id: "liaison",
-    title: "Liaison Officer - CAB 2025",
-    description: "Selected leadership role coordinating events and initiatives showing community engagement",
-    icon: "Users",
-    category: "Leadership",
+    id: "cu-expo",
+    title: "Top 10 - CU Expo 2025",
+    description: "Nagrik Sewa Portal selected among the top 10 projects at Chandigarh University Expo 2025",
+    icon: "Trophy",
+    category: "Recognition",
   },
 ];
 
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  url?: string;
+}
+
+export const certifications: Certification[] = [
+  { id: "wipro", title: "Database Solutions Expert", issuer: "Wipro TalentNext | Digital Skills Readiness Program", date: "Jul–Oct 2026", url: "https://drive.google.com/file/d/1isps2TfUAqLM-gknprEl5XQm9Z3w3kHP/view?usp=sharing" },
+  { id: "aicerts", title: "AI Powered UI/UX Design", issuer: "AI CERTs | Coursera Specialization", date: "Oct 2026", url: "https://drive.google.com/file/d/1JRdZb2EZMF40LEajYmLsN9CxJ_OiIKKW/view?usp=sharing" },
+];
+
 export const skills = {
-  languages: ["C++", "JavaScript", "Python", "SQL"],
-  backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Microservices"],
-  frontend: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design"],
+  languages: ["C++", "Python", "JavaScript", "TypeScript", "SQL"],
+  backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Role-Based Access Control (RBAC)", "MVC Architecture", "Microservices"],
+  frontend: ["React.js", "HTML5", "CSS3", "TypeScript", "Tailwind CSS", "Responsive Design", "State Management"],
   database: ["MySQL", "MongoDB", "Database Indexing", "Query Optimization", "Schema Design"],
+  tools: ["Git", "GitHub", "Postman", "API Testing", "Debugging", "VS Code"],
   core: ["Data Structures & Algorithms", "DBMS", "Operating Systems", "OOP", "System Design"],
 };
 
@@ -142,16 +157,16 @@ export const education = {
   degree: "B.E. Computer Science & Engineering",
   institution: "Chandigarh University, Punjab, India",
   cgpa: "7.4",
-  graduationYear: "2026",
+  graduationYear: "2027",
 };
 
 export const personalInfo = {
   name: "Harsh Kumar",
-  title: "Software Engineer | Full-Stack Developer | Backend Specialist",
+  title: "Software Developer | Full-Stack Backend Engineering | Data Structures & Algorithms",
   subtitle: "Scalable Systems | Data-Driven Application Development & Problem Solving",
   location: "Mohali, Punjab, India",
   email: "harshkumar0553@gmail.com",
-  phone: "+91 XXXXXXXXXX",
+  phone: "+91 6283660553",
   github: "https://github.com/HarshNexus/",
   linkedin: "https://www.linkedin.com/in/harshnexus/",
   codolio: "https://codolio.com/profile/Harsh_Nexus",
