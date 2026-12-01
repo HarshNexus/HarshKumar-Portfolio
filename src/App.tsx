@@ -1,4 +1,5 @@
 import React from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
@@ -46,6 +47,7 @@ function App() {
     <div className="bg-slate-950 text-white">
       <SmoothScroll />
       <ScrollProgress />
+      <Analytics />
       <Cursor />
       <RouteEffects />
       <Navigation />
