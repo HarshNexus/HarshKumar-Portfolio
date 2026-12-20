@@ -52,7 +52,8 @@ function Sync-Resume {
   try {
     git add -- "public/Harsh-Kumar-Resume.pdf" | Out-Null
     git commit -m "Update resume" -- "public/Harsh-Kumar-Resume.pdf" 2>&1 | ForEach-Object { Log $_ }
-    $out = git push 2>&1
+    $out = git pull --rebase --autostash 2>&1       # the sync-projects bot also pushes to main
+    if ($LASTEXITCODE -eq 0) { $out = git push 2>&1 }
     if ($LASTEXITCODE -ne 0) {
       Log "push failed: $out"
       Notify "Resume push FAILED" "Committed locally but push failed. See scripts\resume-sync.log"
